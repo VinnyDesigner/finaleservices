@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fujairah Environment Authority - Smart E-Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="toastNotification.css">
+  <script src="script.js" defer></script>
+
+  
+  
+</head>
+  <body>
+  <!-- SVG Gradients for Charts -->
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <defs>
+      <!-- Donut Chart Gradient -->
+      <linearGradient id="donutGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#00d4e4;stop-opacity:1" />
+        <stop offset="30%" style="stop-color:#00a1ae;stop-opacity:1" />
+        <stop offset="70%" style="stop-color:#007a84;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#00545a;stop-opacity:1" />
+      </linearGradient>
+      
+      <!-- Gauge Chart Gradient -->
+      <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#00e8ff;stop-opacity:1" />
+        <stop offset="25%" style="stop-color:#00d4e4;stop-opacity:1" />
+        <stop offset="50%" style="stop-color:#00a1ae;stop-opacity:1" />
+        <stop offset="75%" style="stop-color:#007a84;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#00545a;stop-opacity:1" />
+      </linearGradient>
+      
+      <!-- Pie Chart Gradient -->
+      <linearGradient id="pieGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#00d4e4;stop-opacity:1" />
+        <stop offset="40%" style="stop-color:#00a1ae;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#00545a;stop-opacity:1" />
+      </linearGradient>
+      
+      <!-- Line Chart Gradient -->
+      <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#00e8ff;stop-opacity:1" />
+        <stop offset="30%" style="stop-color:#00d4e4;stop-opacity:1" />
+        <stop offset="60%" style="stop-color:#00a1ae;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#00545a;stop-opacity:1" />
+      </linearGradient>
+      
+      <!-- Line Dots Gradient -->
+      <linearGradient id="lineDotsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#00d4e4;stop-opacity:1" />
+        <stop offset="50%" style="stop-color:#00a1ae;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#00545a;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Shapes Background -->
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <img src="Assets/FEAlogo.png" alt="FEA Logo" class="logo-img">
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-video">
+    <video autoplay loop muted>
+      <source src="Assets\6833734_People_Animation_3840x2160.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+    <div class="hero-content">
+      <h1>e-Services</h1>
+      <p>The Fujairah Environment Authority e-Services platform provides residents, businesses, and visitors with seamless digital access to government services. Simplifying applications, approvals, and inquiries for enhanced efficiency.</p>
+      <div class="hero-buttons">
+        <a href="#journey-section" class="btn btn-primary">
+          <i class="fas fa-rocket"></i> Start Your Journey
+        </a>
+        <a href="services.html" class="btn btn-secondary">
+          <i class="fas fa-compass"></i> Explore Services
+        </a>
+      </div>
+      <div class="scroll-down">
+  <a href="#next-section">
+    <div class="barc"></div>
+  </a>
+  </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Customer Journey -->
+    <section class="section" id="journey-section">
+      <h2 class="section-title">Smart Customer Journey</h2>
+      <div class="journey-card">
+        <video autoplay muted loop playsinline class="card-video">
+      <source src="Assets\bgcardvideo.mov" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+        <div class="journey-timeline">
+          <div class="journey-step">
+            <div class="step-icon">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <h3>Register Account</h3>
+            <p>Quick digital registration with Emirates ID verification</p>
+          </div>
+          <div class="journey-step">
+            <div class="step-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <h3>Choose Service</h3>
+            <p>Browse and select from 25+ environmental services</p>
+          </div>
+          <div class="journey-step">
+            <div class="step-icon">
+              <i class="fas fa-file-upload"></i>
+            </div>
+            <h3>Submit Application</h3>
+            <p>Upload documents and complete your application</p>
+          </div>
+          <div class="journey-step">
+            <div class="step-icon">
+              <i class="fas fa-credit-card"></i>
+            </div>
+            <h3>Secure Payment</h3>
+            <p>Pay online with multiple payment options</p>
+          </div>
+          <div class="journey-step">
+            <div class="step-icon">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <h3>Receive License</h3>
+            <p>Get your digital license instantly via email</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Express Services -->
+    <section class="section" id="services-section">
+      <h2 class="section-title">Express Services Hub</h2>
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- Live Statistics -->
+  <div class="dashboard-background">
+    <div class="dashboard-container">
+        <h2 class="section-title">Live Performance Dashboard</h1>
+
+        <!-- Row 1: 3 Cards -->
+        <div class="row row-3">
+            <!-- Rerouted Requence - Donut -->
+            <div class="card">
+                <h2 class="card-title">Total Requests</h2>
+                <div class="donut-container">
+                    <svg class="donut-chart" width="240" height="240" viewBox="0 0 240 240">
+                        <circle class="donut-segment" cx="120" cy="120" r="90"
+                                stroke="#2563eb" stroke-dasharray="339.3 565.5"/>
+                        <circle class="donut-segment" cx="120" cy="120" r="90"
+                                stroke="#e5e7eb" stroke-dasharray="226.2 565.5"
+                                stroke-dashoffset="-339.3"/>
+                    </svg>
+                    <div class="donut-center-text">
+                        <div class="donut-center-number">42</div>
+                        <div class="donut-center-label">Total</div>
+                    </div>
+                </div>
+                <div class="donut-legend">
+                    <div class="donut-legend-item">
+                        <div class="donut-legend-color" style="background: #00a1ae;"></div>
+                        <div class="donut-legend-text">Request Received (30)</div>
+                    </div>
+                    <div class="donut-legend-item">
+                        <div class="donut-legend-color" style="background: #e5e7eb;"></div>
+                        <div class="donut-legend-text">Pending (12)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Rate - Gauge -->
+            <div class="card">
+                <h2 class="card-title">Completion Rate</h2>
+                <div class="completion-gauge">
+                    <svg width="240" height="240" viewBox="0 0 240 240">
+                        <circle class="gauge-bg" cx="120" cy="120" r="85" stroke-width="28"/>
+                        <circle class="gauge-fill" cx="120" cy="120" r="85" stroke-width="28"
+                                stroke-dasharray="534" stroke-dashoffset="213.6"/>
+                    </svg>
+                    <div class="gauge-text">60</div>
+                </div>
+                <div class="gauge-label">Percentage</div>
+            </div>
+
+            <!-- Most Requested - Pie -->
+            <div class="card">
+                <h2 class="card-title">Most Requested Permits</h2>
+                <div class="pie-container">
+                    <svg class="pie-chart" viewBox="0 0 220 220">
+                        <path class="pie-slice" d="M 110,110 L 110,10 A 100,100 0 1,1 42,152 Z" 
+                              fill="#e5e7eb"/>
+                        <path class="pie-slice" d="M 135,125 L 42,152 A 100,100 0 0,1 130,10 Z" 
+                              fill="#2563eb"/>
+                              
+                    </svg>
+                    <div class="legend">
+                        
+                        
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #e5e7eb;"></div>
+                            <span>Dewatering Permits</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #00a1ae;"></div>
+                            <span>New Environmental Licence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: 2 Cards -->
+        <div class="row row-2">
+            <!-- Weekly Chart with Axes -->
+            <div class="card">
+                <h2 class="card-title">Weekly Completed Requests</h2>
+                <div class="chart-with-axes">
+                    <div class="y-axis">
+                        <span>40</span>
+                        <span>30</span>
+                        <span>20</span>
+                        <span>10</span>
+                        <span>0</span>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 15%;"></div>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 35%; animation-delay: 0.2s;"></div>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 30%; animation-delay: 0.4s;"></div>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 50%; animation-delay: 0.6s;"></div>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 25%; animation-delay: 0.8s;"></div>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 8%; animation-delay: 1s;"></div>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 45%; animation-delay: 1.2s;"></div>
+                        </div>
+                    </div>
+                    <div class="x-axis">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Chart with Axes -->
+            <div class="card">
+                <h2 class="card-title">Monthly Completed Requests</h2>
+                <div class="line-chart-wrapper">
+                    <div class="y-axis">
+                        <span>80</span>
+                        <span>60</span>
+                        <span>40</span>
+                        <span>20</span>
+                        <span>0</span>
+                    </div>
+                    <div class="line-chart-container">
+                        <svg class="line-chart" viewBox="0 0 400 240" preserveAspectRatio="none">
+                            <path class="line-path" d="M 0,180 L 50,140 L 100,130 L 150,145 L 200,135 L 250,138 L 300,125 L 350,90 L 400,60"
+                                  stroke-dasharray="1500"/>
+                            <circle class="line-dots" cx="0" cy="180" r="4"/>
+                            <circle class="line-dots" cx="50" cy="140" r="4"/>
+                            <circle class="line-dots" cx="100" cy="130" r="4"/>
+                            <circle class="line-dots" cx="150" cy="145" r="4"/>
+                            <circle class="line-dots" cx="200" cy="135" r="4"/>
+                            <circle class="line-dots" cx="250" cy="138" r="4"/>
+                            <circle class="line-dots" cx="300" cy="125" r="4"/>
+                            <circle class="line-dots" cx="350" cy="90" r="4"/>
+                            <circle class="line-dots" cx="400" cy="60" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="x-axis">
+                        <span>Jan</span>
+                        <span>Feb</span>
+                        <span>Mar</span>
+                        <span>Apr</span>
+                        <span>May</span>
+                        <span>Jun</span>
+                        <span>Jul</span>
+                        <span>Aug</span>
+                        <span>Sep</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials-section">
+      <h2 class="section-titles">Customer Success Stories</h2>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <!-- Customer Engagement -->
+    <section class="section" id="engagement-section">
+      <h2 class="section-title">Customer Engagement Hub</h2>
+      <div class="engagement-grid">
+        <div class="glass-card">
+          <h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+          <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+              How long does license processing take?
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Most licenses are processed within 24-48 hours. Express services are completed within 4 hours.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+              What documents do I need?
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Emirates ID, trade license (for businesses), and service-specific documents as listed in each service description.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+              Can I track my application status?
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Yes! You'll receive real-time updates via SMS and email, plus you can track progress in your dashboard.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3><i class="fas fa-lightbulb"></i> Suggest New Service</h3>
+          <form class="suggestion-form" onsubmit="handleSubmit(event)">
+            <input type="text" class="form-input" placeholder="Service Name" required>
+            <textarea class="form-input" rows="3" placeholder="Describe your suggested service..." required></textarea>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fas fa-paper-plane"></i> Submit Suggestion
+            </button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3><i class="fas fa-award"></i> Environmental Excellence</h3>
+          <p style="color: var(--text-light); margin-bottom: 1.5rem;">
+            Achieve Gold Customer status with consistent environmental compliance!
+          </p>
+          <div style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); border-radius: 15px; padding: 2rem; text-align: center;width: 100%;">
+            <i class="fas fa-trophy" style="font-size: 3rem; color: #d63031; margin-bottom: 1rem;"></i>
+            <div style="color: var(--text-dark); font-weight: 700; font-size: 1.2rem;">Environmental Champion</div>
+            <div style="color: var(--text-dark); font-size: 0.95rem; margin-top: 0.5rem;">1 Year+ Perfect Compliance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <div class="fotterblack-background">
+    <footer class="ug-footer">
+<!--        <div class="container-fluid">-->
+            <div class="footer-content">
+                <div class="logo">
+                    <img src="Assets/FEAlogo.png" alt="FEA Logo" class="logo-img">
+                </div>
+                <div class="crBlk">
+                    <p>© 2025 Fujairah Environment Authority. All rights reserved.</p>
+                    <div class="quickLinks">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Use</a>
+                        <a href="#">Accessibility</a>
+                    </div>
+                </div>
+                <div class="socialBlk" style="margin-right: 0;margin-left: 10px">
+                    <a href="#" aria-label="Facebook"><img src="Assets\facebook-ico.png" alt="Facebook" /></a>
+                    <a href="#" aria-label="LinkedIn"><img src="Assets\linkedin-ico.png" alt="LinkedIn" /></a>
+                    <a href="#" aria-label="Instagram"><img src="Assets\insta-ico.png" alt="Instagram" /></a>
+                    <a href="#" aria-label="Official Website"><img src="Assets\web-ico.png" alt="Website" /></a>
+                </div>
+            </div>
+<!--        </div>-->
+    </footer>
+</div>
+
+
+  <!-- Scroll to Top Button -->
+  <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  
+</body>
+</html>

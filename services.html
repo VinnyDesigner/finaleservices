@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Services - Fujairah Environment Authority</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      body {
+        font-family: "Tajawal", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #f5f7fa 0%,
+          #e8ecf1 50%,
+          #dce3eb 100%
+        );
+        color: #1a1a2e;
+        overflow-x: hidden;
+      }
+
+      /* Animated particles background */
+      .stars-bg {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 0;
+      }
+
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #00a1ae;
+        border-radius: 50%;
+        animation: twinkle 3s infinite;
+      }
+
+      @keyframes moveStars {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(100vh);
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(1.5);
+        }
+      }
+
+      /* Header */
+      header {
+        background: #00a1ae;
+        backdrop-filter: blur(20px);
+        padding: 0.4rem 3rem;
+        border-bottom: 2px solid #00a1ae;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 5px 30px rgba(0, 161, 174, 0.2);
+      }
+
+      .header-content {
+        max-width: 1800px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px; /* spacing between logo and text */
+      }
+      .logo img {
+        height: 50px;
+      }
+
+      .header-title {
+        flex: 1;
+        text-align: center;
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #00a1ae, #007a84, #00a1ae);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmerText 3s infinite;
+      }
+
+      @keyframes shimmerText {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .back-btn {
+        background: linear-gradient(135deg, #ffffff, #c4fbff);
+        color: #007a84;
+        padding: 0.4rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0, 161, 174, 0.3);
+      }
+
+      .back-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 40px rgba(0, 161, 174, 0.5);
+      }
+
+      /* Search and Filter Section */
+      .controls-section {
+        max-width: 1800px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .search-box {
+        background: white;
+        border: 2px solid rgba(0, 161, 174, 0.3);
+        border-radius: 60px;
+        padding: 1rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0, 161, 174, 0.1);
+        justify-content: space-between;
+      }
+
+      .search-box:focus-within {
+        border-color: #00a1ae;
+        box-shadow: 0 0 30px rgba(0, 161, 174, 0.3);
+        transform: scale(1.02);
+      }
+
+      .search-box input {
+        flex: 1;
+        background: none;
+        border: none;
+        color: #1a1a2e;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      .search-box input::placeholder {
+        color: rgba(26, 26, 46, 0.5);
+      }
+
+      .search-box i {
+        color: #00a1ae;
+        font-size: 1.5rem;
+      }
+
+      #clearSearch {
+        display: none; /* shown only when input has value */
+        background: transparent;
+        border: none;
+        color: #007a84;
+        font-size: 1.3rem;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+      }
+      #clearSearch:hover {
+        color: #00545a;
+        transform: scale(1.05);
+      }
+
+      .filter-tabs {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .filter-tab {
+        padding: 0.4rem 2rem;
+        background: white;
+        border: 2px solid rgba(0, 161, 174, 0.3);
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        font-weight: 600;
+        font-size: 1rem;
+        color: #1a1a2e;
+        box-shadow: 0 3px 10px rgba(0, 161, 174, 0.1);
+      }
+
+      .filter-tab:hover {
+        background: rgba(0, 161, 174, 0.1);
+        transform: translateY(-1px);
+        box-shadow: 0 5px 15px rgba(0, 161, 174, 0.2);
+      }
+
+      .filter-tab.active {
+        background: linear-gradient(135deg, #00a1ae, #007a84);
+        border-color: #00a1ae;
+        color: white;
+        transform: translateY(-0px) scale(1.05);
+        box-shadow: 0 10px 30px rgba(0, 161, 174, 0.4);
+      }
+
+      /* Services Grid */
+      .services-container {
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: 2.5rem;
+      }
+
+      /* Empty state centering */
+      .services-grid.empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+      }
+
+      /* Service Card with flip animation */
+      .service-card {
+        position: relative;
+        height: 500px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+      }
+
+      /* Enable flip on hover for screens wider than 1024px only */
+      @media (min-width: 1025px) {
+        .service-card:hover .card-inner {
+          transform: rotateY(180deg);
+        }
+      }
+
+      /* Enable flip via class for touch/narrow screens */
+      .service-card.flipped .card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-front,
+      .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 18px;
+        padding: 2.5rem;
+        box-shadow: 0 20px 60px rgba(0, 161, 174, 0.2);
+      }
+
+      .card-front {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.8),
+          rgba(0, 162, 174, 0.445),
+          rgba(255, 255, 255, 0.8)
+        );
+        border: 2px solid rgba(0, 161, 174, 0.3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .card-back {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.98),
+          rgba(240, 245, 250, 0.95)
+        );
+        border: 2px solid #00a1ae;
+        transform: rotateY(180deg);
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-color: #00a1ae rgba(0, 161, 174, 0.1);
+        max-height: 100%;
+        padding: 1rem;
+        box-sizing: border-box;
+        height: 100%;
+        width: 100%;
+      }
+
+      /* Custom Scrollbar for card-back */
+      .card-back::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      .card-back::-webkit-scrollbar-track {
+        background: rgba(0, 161, 174, 0.1);
+        border-radius: 10px;
+        margin: 5px 0;
+      }
+
+      .card-back::-webkit-scrollbar-thumb {
+        background: linear-gradient(
+          180deg,
+          #00d4e4,
+          #00a1ae,
+          #007a84,
+          #00a1ae,
+          #00d4e4
+        );
+        background-size: 100% 200%;
+        border-radius: 10px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 15px rgba(0, 161, 174, 0.4);
+        animation: scrollGradient 3s ease infinite;
+      }
+
+      .card-back::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(
+          180deg,
+          #00e8ff,
+          #00c4d4,
+          #00a1ae,
+          #00c4d4,
+          #00e8ff
+        );
+        background-size: 100% 200%;
+        box-shadow: 0 0 20px rgba(0, 161, 174, 0.6);
+      }
+
+      @keyframes scrollGradient {
+        0%,
+        100% {
+          background-position: 0% 0%;
+        }
+        50% {
+          background-position: 0% 100%;
+        }
+      }
+
+      /* Front card content */
+      .service-icon-large {
+        width: 140px;
+        height: 140px;
+        background: linear-gradient(135deg, #00a1ae, #007a84);
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 15px 50px rgba(0, 161, 174, 0.3);
+        animation: floatIcon 3s ease-in-out infinite;
+        position: relative;
+        color: white;
+      }
+
+      @keyframes floatIcon {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .service-icon-large::before {
+        content: "";
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        border: 3px solid rgba(0, 161, 174, 0.3);
+        border-radius: 35px;
+        animation: rotateBorder 4s linear infinite;
+      }
+
+      @keyframes rotateBorder {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .service-name {
+        font-size: 1.3rem;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 1.5rem;
+        color: #00545a;
+      }
+
+      .service-id-badge {
+        background: rgb(255, 255, 255);
+        padding: 0.7rem 1.5rem;
+        border-radius: 30px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #00a1ae;
+        border: 1px solid rgba(0, 161, 174, 0.3);
+      }
+
+      .hover-hint {
+        margin-top: 2rem;
+        color: #00545a;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        justify-content: center;
+      }
+
+      .hover-hint i {
+        animation: pulse 2s infinite;
+        color: #00a1ae;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Back card content */
+      .card-back h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        color: #1a1a2e;
+        border-bottom: 2px solid rgba(0, 161, 174, 0.3);
+        padding-bottom: 1rem;
+      }
+
+      .detail-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+        padding: 0.8rem;
+        background: rgba(0, 161, 174, 0.08);
+        border-radius: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .detail-row:hover {
+        background: rgba(0, 161, 174, 0.15);
+        transform: translateX(10px);
+      }
+
+      .detail-row i {
+        color: #00a1ae;
+        font-size: 1.3rem;
+        width: 30px;
+      }
+
+      .detail-row strong {
+        color: rgba(26, 26, 46, 0.7);
+        min-width: 120px;
+      }
+
+      .detail-row span {
+        color: #1a1a2e;
+        font-weight: 600;
+      }
+
+      .docs-list {
+        margin-top: 1.5rem;
+      }
+
+      .docs-list h4 {
+        color: #00a1ae;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .doc-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+        padding: 0.6rem;
+        background: rgba(0, 161, 174, 0.05);
+        border-radius: 10px;
+        font-size: 0.9rem;
+        color: #1a1a2e;
+      }
+
+      .doc-item i {
+        color: #00a1ae;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 1rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .btn-apply {
+        background: linear-gradient(135deg, #00a1ae, #007a84);
+        color: white;
+      }
+
+      .btn-apply:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(0, 161, 174, 0.4);
+      }
+
+      .btn-info {
+        background: rgba(0, 161, 174, 0.1);
+        color: #00a1ae;
+        border: 2px solid rgba(0, 161, 174, 0.3);
+      }
+
+      .btn-info:hover {
+        background: rgba(0, 161, 174, 0.2);
+      }
+
+      /* Loading animation */
+      .loading {
+        text-align: center;
+        padding: 3rem;
+        font-size: 1.5rem;
+        color: #00a1ae;
+      }
+
+      @media (max-width: 768px) {
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .back-btn {
+          padding: 0.4rem 1rem;
+        }
+
+        header {
+          padding: 0.4rem 1rem;
+        }
+      }
+
+      /* Details Modal */
+      .detail-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        backdrop-filter: blur(2px);
+      }
+
+      .detail-overlay.show {
+        display: flex;
+        animation: fadeIn 0.2s ease;
+      }
+
+      .detail-panel {
+        width: min(900px, 92vw);
+        max-height: 85vh;
+        overflow: hidden;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #ffffff, #f4fafb);
+        border: 2px solid rgba(0, 161, 174, 0.25);
+        box-shadow: 0 30px 80px rgba(0, 161, 174, 0.35);
+        transform: translateY(10px);
+        animation: slideInUp 0.25s ease both;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .detail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 1.4rem;
+        border-bottom: 1px solid rgba(0, 161, 174, 0.2);
+        background: linear-gradient(
+          90deg,
+          rgba(0, 161, 174, 0.08),
+          transparent
+        );
+      }
+
+      .detail-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #00545a;
+        margin-right: 1rem;
+      }
+
+      .detail-close {
+        background: white;
+        border: 2px solid rgba(0, 161, 174, 0.3);
+        color: #007a84;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .detail-close:hover {
+        transform: rotate(90deg) scale(1.05);
+        box-shadow: 0 10px 24px rgba(0, 161, 174, 0.25);
+        background: linear-gradient(135deg, #ffffff, #e9f9fb);
+      }
+
+      .detail-content {
+        padding: 1.2rem 1.4rem 1.4rem;
+        overflow-y: auto;
+        flex: 1;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 1.2rem;
+      }
+
+      .detail-section {
+        background: rgba(0, 161, 174, 0.06);
+        border: 1px solid rgba(0, 161, 174, 0.18);
+        border-radius: 16px;
+        padding: 1rem;
+      }
+
+      .detail-section h4 {
+        margin-bottom: 0.8rem;
+        color: #007a84;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .chip {
+        background: white;
+        border: 1px solid rgba(0, 161, 174, 0.25);
+        color: #00545a;
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .detail-actions {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      @media (max-width: 768px) {
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .detail-header {
+          flex-direction: column-reverse;
+        }
+
+        .detail-close {
+          align-self: flex-end;
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      /* Set max-width: none for screens greater than 1024px */
+      @media screen and (min-width: 1025px) {
+        .header-content {
+          max-width: none;
+        }
+
+        .controls-section {
+          max-width: none;
+        }
+
+        .services-container {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars-bg" id="stars"></div>
+
+    <header>
+      <div class="header-content">
+        <div class="logo">
+          <img src="Assets/FEAlogo.png" alt="FEA Logo" />
+        </div>
+
+        <a href="index.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back
+        </a>
+      </div>
+    </header>
+
+    <div class="controls-section">
+      <div class="header-title">Our Services Portal</div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search services by name"
+        />
+        <button
+          type="button"
+          id="clearSearch"
+          aria-label="Clear search"
+          title="Clear search"
+        >
+          <i class="fas fa-times-circle"></i>
+        </button>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs"></div>
+    </div>
+
+    <div class="services-container">
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+
+    <!-- Service Details Modal -->
+    <div
+      id="serviceDetailOverlay"
+      class="detail-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="serviceDetailTitle"
+    >
+      <div class="detail-panel" onclick="event.stopPropagation()">
+        <div class="detail-header">
+          <div id="serviceDetailTitle" class="detail-title"></div>
+          <button
+            class="detail-close"
+            type="button"
+            aria-label="Close"
+            onclick="closeDetails()"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="detail-content">
+          <div class="detail-grid">
+            <div class="detail-section">
+              <h4><i class="fas fa-clipboard-list"></i> Summary</h4>
+              <div class="chips" id="detailChips"></div>
+            </div>
+            <div class="detail-section">
+              <h4><i class="fas fa-file-alt"></i> Required Documents</h4>
+              <div id="detailDocs"></div>
+            </div>
+          </div>
+          <div class="detail-actions">
+            <button
+              class="btn btn-apply"
+              type="button"
+              onclick="applyService(event)"
+            >
+              <i class="fas fa-rocket"></i> Apply Now
+            </button>
+            <button class="btn btn-info" type="button" onclick="closeDetails()">
+              <i class="fas fa-check"></i> Got it
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const BREAKPOINT_QUERY = "(max-width: 1024px)";
+      const viewportMQ = window.matchMedia(BREAKPOINT_QUERY);
+      const services = [
+        {
+          icon: "fas fa-truck",
+          name: "Registration of Transportation Vehicle for Hazardous and Industrial Waste",
+          category: "Registration",
+          time: "2-3 working days",
+          fee: "AED 500",
+          docs: [
+            "Trade License",
+            "Vehicle Registration",
+            "Insurance Certificate",
+            "Environmental Clearance",
+            "Driver Permits",
+          ],
+          image: "Assets/che.png",
+        },
+        {
+          icon: "fas fa-water",
+          name: "Application for Registration of an Existing Groundwater Well",
+          category: "Registration",
+          time: "3-5 working days",
+          fee: "AED 300",
+          docs: [
+            "Land Ownership Document",
+            "Well Survey Report",
+            "Water Quality Test",
+            "Location Map",
+          ],
+          image:
+            "https://images.unsplash.com/photo-1506748686211-cbcf65d8f0b1?w=800",
+        },
+        {
+          icon: "fas fa-leaf",
+          name: "Approval of the Environmental Impact Assessment Study for Projects",
+          category: "Permits",
+          time: "5-7 working days",
+          fee: "AED 2000",
+          docs: [
+            "Project Plans",
+            "EIA Study Report",
+            "Consultant Credentials",
+            "Site Assessment",
+          ],
+        },
+        {
+          icon: "fas fa-dolly",
+          name: "Waste Transportation Permit from out the Emirate",
+          category: "Waste",
+          time: "2-3 working days",
+          fee: "AED 700",
+          docs: [
+            "Waste Manifest",
+            "Transport Route Plan",
+            "Vehicle Registration",
+            "Disposal Agreement",
+          ],
+        },
+        {
+          icon: "fas fa-industry",
+          name: "Environmental License to establish a project",
+          category: "Licenses",
+          time: "5-10 working days",
+          fee: "AED 3000",
+          docs: [
+            "Project Plan",
+            "EIA Approval",
+            "Trade License",
+            "Technical Drawings",
+          ],
+        },
+        {
+          icon: "fas fa-check-circle",
+          name: "Environmental No Objection Certificate for Projects",
+          category: "Permits",
+          time: "3-5 working days",
+          fee: "AED 500",
+          docs: [
+            "Project Details",
+            "Site Location",
+            "Activity Description",
+            "Owner Information",
+          ],
+        },
+        {
+          icon: "fas fa-flask",
+          name: "Initial Approval for Importing Restricted Chemicals",
+          category: "Permits",
+          time: "3-4 working days",
+          fee: "AED 800",
+          docs: [
+            "Chemical Specifications",
+            "Import Justification",
+            "Storage Facility Details",
+            "Safety Protocol",
+          ],
+        },
+        {
+          icon: "fas fa-boxes",
+          name: "Chemicals Shipment Releasing from Country Ports",
+          category: "Permits",
+          time: "1-2 working days",
+          fee: "AED 400",
+          docs: [
+            "Shipping Documents",
+            "Import Permit",
+            "Customs Clearance",
+            "Safety Certificate",
+          ],
+        },
+        {
+          icon: "fas fa-wrench",
+          name: "Existing Well Deepening, Cleaning and Maintenance Permit",
+          category: "Permits",
+          time: "2-3 working days",
+          fee: "AED 400",
+          docs: [
+            "Well Registration",
+            "Maintenance Plan",
+            "Contractor License",
+            "Safety Measures",
+          ],
+        },
+        {
+          icon: "fas fa-radiation",
+          name: "Hazardous Waste Disposal Permit from Industrial Facilities",
+          category: "Waste",
+          time: "3-5 working days",
+          fee: "AED 1500",
+          docs: [
+            "Waste Analysis",
+            "Disposal Method",
+            "Transport Plan",
+            "Facility License",
+          ],
+        },
+        {
+          icon: "fas fa-building",
+          name: "Registration and Accreditation of Environmental Consulting Firms",
+          category: "Registration",
+          time: "7-10 working days",
+          fee: "AED 5000",
+          docs: [
+            "Company Profile",
+            "Staff Qualifications",
+            "Previous Work Portfolio",
+            "Insurance Certificate",
+          ],
+        },
+        {
+          icon: "fas fa-file-signature",
+          name: "No Objection Certificate for Receiving Waste from Outside the Emirate",
+          category: "Permits",
+          time: "2-3 working days",
+          fee: "AED 600",
+          docs: [
+            "Waste Description",
+            "Source Details",
+            "Transport Method",
+            "Treatment Plan",
+          ],
+        },
+        {
+          icon: "fas fa-trash",
+          name: "NON Hazardous Waste Disposal Permit from Industrial Facilities",
+          category: "Waste",
+          time: "2-4 working days",
+          fee: "AED 800",
+          docs: [
+            "Waste Classification",
+            "Disposal Site Information",
+            "Quantity Estimate",
+            "Facility License",
+          ],
+        },
+        {
+          icon: "fas fa-times-circle",
+          name: "Request to cancel a Water Transport Tanker",
+          category: "Registration",
+          time: "1-2 working days",
+          fee: "AED 100",
+          docs: [
+            "Registration Certificate",
+            "Cancellation Request Letter",
+            "Owner ID Copy",
+            "Clearance Letter",
+          ],
+        },
+        {
+          icon: "fas fa-plus-circle",
+          name: "Request to Register a Water Transport Tanker",
+          category: "Registration",
+          time: "2-3 working days",
+          fee: "AED 400",
+          docs: [
+            "Vehicle Registration",
+            "Tank Certificate",
+            "Driver License",
+            "Insurance Policy",
+          ],
+        },
+        {
+          icon: "fas fa-water",
+          name: "Hydrotest and Discharge Water Permit",
+          category: "Permits",
+          time: "2-3 working days",
+          fee: "AED 300",
+          docs: [
+            "Test Procedure",
+            "Water Quality Report",
+            "Discharge Location",
+            "Safety Plan",
+          ],
+        },
+        {
+          icon: "fas fa-tint",
+          name: "Permit to Drill a Groundwater Well (New)",
+          category: "Permits",
+          time: "5-7 working days",
+          fee: "AED 1000",
+          docs: [
+            "Land Ownership",
+            "Drilling Plan",
+            "Hydrogeology Report",
+            "Contractor License",
+          ],
+        },
+        {
+          icon: "fas fa-vial",
+          name: "Chemicals Importing Permit",
+          category: "Permits",
+          time: "2 working days",
+          fee: "AED 600",
+          docs: [
+            "MSDS Sheets",
+            "Import License",
+            "Storage Plan",
+            "Safety Protocol",
+          ],
+        },
+        {
+          icon: "fas fa-sync-alt",
+          name: "Environmental License Renewal",
+          category: "Licenses",
+          time: "1-7 working days",
+          fee: "AED 1200",
+          docs: [
+            "Current License",
+            "Compliance Report",
+            "Updated Documents",
+            "Payment Receipt",
+          ],
+        },
+        {
+          icon: "fas fa-hospital",
+          name: "Medical Waste Management Contract",
+          category: "Waste",
+          time: "5-7 working days",
+          fee: "AED 2000",
+          docs: [
+            "Facility License",
+            "Waste Categories List",
+            "Collection Schedule",
+            "Treatment Method",
+          ],
+        },
+        {
+          icon: "fas fa-certificate",
+          name: "New Environmental License",
+          category: "Licenses",
+          time: "7-10 working days",
+          fee: "AED 3500",
+          docs: [
+            "Business Plan",
+            "EIA Study",
+            "Site Approval",
+            "Technical Specifications",
+          ],
+        },
+        {
+          icon: "fas fa-gas-pump",
+          name: "Owning a Diesel Tank Permit",
+          category: "Permits",
+          time: "1-7 hours",
+          fee: "AED 250",
+          docs: [
+            "Tank Specifications",
+            "Installation Plan",
+            "Safety Measures",
+            "Site Approval",
+          ],
+        },
+        {
+          icon: "fas fa-tint",
+          name: "Dewatering Permit",
+          category: "Permits",
+          time: "2 working days",
+          fee: "AED 350",
+          docs: [
+            "Site Plan",
+            "Water Test Results",
+            "Discharge Method",
+            "Project Timeline",
+          ],
+        },
+        {
+          icon: "fas fa-ship",
+          name: "Approval of the Document of Receiving the Oily Wastes of Ships for the Port Treatment Companies",
+          category: "Permits",
+          time: "2-4 working days",
+          fee: "AED 800",
+          docs: [
+            "Company License",
+            "Treatment Facility Specifications",
+            "Safety Certificates",
+            "Port Authorization",
+          ],
+        },
+        {
+          icon: "fas fa-file-alt",
+          name: "Approving Technical Summary to Environmental Impact Assessment Study for Projects (ToR/SoW)",
+          category: "Permits",
+          time: "3-5 working days",
+          fee: "AED 1000",
+          docs: [
+            "Terms of Reference",
+            "Scope of Work",
+            "Project Description",
+            "Timeline",
+          ],
+        },
+      ];
+
+      let filteredServices = [...services];
+
+      // Create stars
+      function createStars() {
+        const container = document.getElementById("stars");
+        for (let i = 0; i < 100; i++) {
+          const star = document.createElement("div");
+          star.className = "star";
+          star.style.left = Math.random() * 100 + "%";
+          star.style.top = Math.random() * 100 + "%";
+          star.style.animationDelay = Math.random() * 3 + "s";
+          star.style.animationDuration = 3 + Math.random() * 5 + "s";
+          star.style.animation = `twinkle 3s infinite, moveStars ${10 + Math.random() * 20}s linear infinite`;
+          container.appendChild(star);
+        }
+      }
+
+      // Render filters
+      function renderFilters() {
+        const categories = ["All", ...new Set(services.map((s) => s.category))];
+        const container = document.getElementById("filterTabs");
+        container.innerHTML = categories
+          .map(
+            (cat) => `
+        <div class="filter-tab ${cat === "All" ? "active" : ""}" onclick="filterServices('${cat}')">
+          ${cat} ${cat !== "All" ? `(${services.filter((s) => s.category === cat).length})` : `(${services.length})`}
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      // Render services
+      function renderServices() {
+        const isTabletOrMobile = viewportMQ.matches;
+        const grid = document.getElementById("servicesGrid");
+        if (!filteredServices || filteredServices.length === 0) {
+          grid.classList.add("empty");
+          grid.innerHTML = `
+          <div class="loading" aria-live="polite" style="font-size: 2rem ">No data found</div>
+        `;
+          return;
+        }
+        grid.classList.remove("empty");
+        grid.innerHTML = filteredServices
+          .map(
+            (service, index) => `
+        <div class="service-card" style="animation-delay: ${index * 0.1}s">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="service-icon-large">
+                <i class="${service.icon}"></i>
+              </div>
+              <div class="service-name">${service.name}</div>
+              <div class="service-id-badge">Service #${String(index + 1).padStart(2, "0")}</div>
+              <div class="hover-hint">
+                <i class="fas fa-hand-pointer"></i>
+                ${isTabletOrMobile ? "Tap to see details" : "Hover to see details"}
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>${service.name}</h3>
+              <div class="detail-row">
+                <i class="fas fa-clock"></i>
+                <strong>Processing Time:</strong>
+                <span>${service.time}</span>
+              </div>
+              <div class="detail-row">
+                <i class="fas fa-money-bill-wave"></i>
+                <strong>Service Fee:</strong>
+                <span>${service.fee}</span>
+              </div>
+              <div class="detail-row">
+                <i class="fas fa-tag"></i>
+                <strong>Category:</strong>
+                <span>${service.category}</span>
+              </div>
+              <div class="docs-list">
+                <h4><i class="fas fa-clipboard-list"></i> Required Documents:</h4>
+                ${service.docs
+                  .map(
+                    (doc) => `
+                  <div class="doc-item">
+                    <i class="fas fa-check-circle"></i>
+                    ${doc}
+                  </div>
+                `,
+                  )
+                  .join("")}
+              </div>
+              <div class="action-buttons">
+                <button class="btn btn-apply" onclick="applyService(event)">
+                  <i class="fas fa-rocket"></i> Apply Now
+                </button>
+                <button class="btn btn-info" onclick="moreInfo(event, '${service.name}')">
+                  <i class="fas fa-info-circle"></i> Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+
+        // For touch/narrow screens: flip on tap
+        if (isTabletOrMobile) {
+          const cards = grid.querySelectorAll(".service-card");
+          cards.forEach((card) => {
+            card.addEventListener("click", (ev) => {
+              // Ignore clicks on actionable buttons/links inside the card
+              const interactive = ev.target.closest(".btn, button, a");
+              if (interactive) return;
+              card.classList.toggle("flipped");
+            });
+          });
+        }
+      }
+
+      // Filter services
+      function filterServices(category) {
+        document.querySelectorAll(".filter-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.textContent.includes(category));
+        });
+
+        filteredServices =
+          category === "All"
+            ? [...services]
+            : services.filter((s) => s.category === category);
+
+        renderServices();
+      }
+
+      // Search services + toggle clear button
+      const searchInputEl = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearch");
+
+      function updateClearButtonVisibility() {
+        const hasValue = searchInputEl.value.trim().length > 0;
+        clearSearchBtn.style.display = hasValue ? "inline-flex" : "none";
+      }
+
+      searchInputEl.addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        filteredServices = services.filter((s) =>
+          s.name.toLowerCase().includes(searchTerm),
+        );
+        renderServices();
+        updateClearButtonVisibility();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInputEl.value = "";
+        filteredServices = [...services];
+        renderServices();
+        updateClearButtonVisibility();
+        searchInputEl.focus();
+      });
+
+      function applyService(e) {
+        e.stopPropagation();
+        window.open("https://fea.gov.ae/portal/companyservice", "_blank");
+      }
+
+      function moreInfo(e, name) {
+        e.stopPropagation();
+        const service = services.find((s) => s.name === name);
+        if (!service) return;
+        const overlay = document.getElementById("serviceDetailOverlay");
+        const titleEl = document.getElementById("serviceDetailTitle");
+        const chipsEl = document.getElementById("detailChips");
+        const docsEl = document.getElementById("detailDocs");
+
+        titleEl.textContent = service.name;
+        chipsEl.innerHTML = `
+        <span class="chip"><i class="fas fa-clock"></i> ${service.time}</span>
+        <span class="chip"><i class="fas fa-money-bill-wave"></i> ${service.fee}</span>
+        <span class="chip"><i class="fas fa-tag"></i> ${service.category}</span>
+      `;
+        docsEl.innerHTML = service.docs
+          .map(
+            (d) => `
+        <div class="doc-item"><i class="fas fa-check-circle"></i> ${d}</div>
+      `,
+          )
+          .join("");
+
+        overlay.classList.add("show");
+        overlay.onclick = () => closeDetails();
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDetails() {
+        const overlay = document.getElementById("serviceDetailOverlay");
+        overlay.classList.remove("show");
+        document.body.style.overflow = "";
+      }
+
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          const overlay = document.getElementById("serviceDetailOverlay");
+          if (overlay && overlay.classList.contains("show")) closeDetails();
+        }
+      });
+
+      createStars();
+      renderFilters();
+      renderServices();
+
+      // Re-render services when crossing the breakpoint so behavior and hint text update
+      if (typeof viewportMQ.addEventListener === "function") {
+        viewportMQ.addEventListener("change", () => {
+          renderServices();
+        });
+      } else if (typeof viewportMQ.addListener === "function") {
+        // Legacy browsers
+        viewportMQ.addListener(() => {
+          renderServices();
+        });
+      }
+    </script>
+  </body>
+</html>
